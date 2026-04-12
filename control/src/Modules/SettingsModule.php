@@ -9,6 +9,10 @@ class SettingsModule implements ModuleInterface {
         return 'الإعدادات';
     }
     public function render(): string {
+        if (!current_user_can('manage_options')) {
+            return '<div class="module-placeholder">عذراً، لا تملك الصلاحيات الكافية للوصول إلى هذه الصفحة.</div>';
+        }
+
         ob_start();
         ?>
         <div class="settings-module">

@@ -9,6 +9,7 @@ class Sidebar {
     }
 
     public function render() {
+        $current_user = wp_get_current_user();
         ob_start();
         ?>
         <aside class="control-sidebar">
@@ -18,6 +19,12 @@ class Sidebar {
             <nav class="sidebar-nav">
                 <ul>
                     <?php foreach ($this->modules as $module): ?>
+                        <?php
+                        // Simple capability check for sidebar visibility
+                        if ($module->get_id() === 'users' || $module->get_id() === 'settings') {
+                            if (!current_user_can('manage_options')) continue;
+                        }
+                        ?>
                         <li class="nav-item" data-id="<?php echo esc_attr($module->get_id()); ?>">
                             <span class="nav-label"><?php echo esc_html($module->get_label()); ?></span>
                             <span class="nav-status">قيد التطوير</span>

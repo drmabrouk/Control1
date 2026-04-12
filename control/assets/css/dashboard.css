@@ -1,8 +1,9 @@
-#control-dashboard {
+/* Reset and Core Layout */
+#control-dashboard, #control-auth-container {
     display: flex;
-    min-height: calc(100vh - 32px); /* WordPress admin bar height */
+    min-height: calc(100vh - 32px);
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
-    background-color: #fff;
+    background-color: #f0f0f1;
     color: #3c434a;
     direction: rtl;
     margin: 0;
@@ -13,7 +14,7 @@
 #control-dashboard .control-sidebar {
     width: 260px;
     max-width: 20%;
-    background-color: #1d2327; /* WordPress admin dark menu color */
+    background-color: #1d2327;
     color: #c3c4c7;
     padding: 0;
     box-sizing: border-box;
@@ -36,30 +37,17 @@
     font-weight: 400;
 }
 
-#control-dashboard .sidebar-nav ul {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-}
-
 #control-dashboard .nav-item {
     padding: 12px 20px;
     border-bottom: 1px solid #2c3338;
     cursor: pointer;
     transition: all 0.1s ease-in-out;
-    display: flex;
-    flex-direction: column;
 }
 
 #control-dashboard .nav-item:hover,
 #control-dashboard .nav-item.active {
-    background-color: #2271b1; /* WordPress primary blue */
+    background-color: #2271b1;
     color: #fff;
-}
-
-#control-dashboard .nav-item.active .nav-status,
-#control-dashboard .nav-item:hover .nav-status {
-    color: #d1e1f1;
 }
 
 #control-dashboard .nav-label {
@@ -70,15 +58,14 @@
 #control-dashboard .nav-status {
     font-size: 11px;
     color: #a7aaad;
+    display: block;
 }
 
-/* Content Area - Fluid and Clean */
+/* Content Area */
 #control-dashboard .control-content {
     flex-grow: 1;
-    padding: 0;
     display: flex;
     flex-direction: column;
-    background-color: #f0f0f1;
 }
 
 #control-dashboard .control-header {
@@ -96,61 +83,46 @@
 
 #control-dashboard .control-module-container {
     padding: 30px;
+    flex-grow: 1;
 }
 
-#control-dashboard .module-placeholder {
+/* Unified Design Elements */
+.button {
+    display: inline-block;
+    font-size: 13px;
+    min-height: 30px;
+    padding: 0 10px;
+    cursor: pointer;
+    border-radius: 3px;
+    border: 1px solid #2271b1;
+}
+
+.button-primary {
+    background: #2271b1;
+    color: #fff;
+}
+
+.module-placeholder {
     background: #fff;
     padding: 40px;
     border: 1px solid #dcdcde;
-    box-shadow: 0 1px 1px rgba(0,0,0,.04);
     text-align: center;
-    font-size: 16px;
-    color: #3c434a;
+    border-radius: 4px;
 }
 
-/* Settings UI Specifics */
-#control-dashboard .settings-module h3 {
-    margin-top: 0;
-}
-
-#control-dashboard .action-buttons {
-    margin-top: 15px;
-    display: flex;
-    gap: 10px;
-}
-
-#control-dashboard .button {
-    display: inline-block;
-    text-decoration: none;
-    font-size: 13px;
-    line-height: 2.15384615;
-    min-height: 30px;
-    margin: 0;
-    padding: 0 10px;
-    cursor: pointer;
-    border-width: 1px;
-    border-style: solid;
-    -webkit-appearance: none;
-    border-radius: 3px;
-    white-space: nowrap;
-    box-sizing: border-box;
-}
-
-#control-dashboard .button-primary {
-    background: #2271b1;
-    border-color: #2271b1;
-    color: #fff;
+/* Responsive */
+@media (max-width: 992px) {
+    #control-dashboard .control-sidebar {
+        width: 200px;
+    }
 }
 
 @media (max-width: 782px) {
     #control-dashboard {
         flex-direction: column;
-        min-height: auto;
     }
     #control-dashboard .control-sidebar {
         width: 100%;
-    }
-    #control-dashboard .nav-item {
-        padding: 15px 20px;
+        max-width: 100%;
     }
 }
