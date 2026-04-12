@@ -60,21 +60,19 @@ class ImportExportModule implements ModuleInterface {
 	public function render(): string {
 		ob_start();
 		?>
-		<div class="control-import-export">
-			<h3><?php echo esc_html__( 'أدوات النظام', 'control' ); ?></h3>
-			<div class="control-card">
-				<h4><?php echo esc_html__( 'تصدير الإعدادات', 'control' ); ?></h4>
-				<p><?php echo esc_html__( 'قم بتحميل ملف يحتوي على كافة إعدادات النظام الحالية.', 'control' ); ?></p>
-				<button id="system-export-btn" class="button button-primary"><?php echo esc_html__( 'تحميل ملف التصدير', 'control' ); ?></button>
-			</div>
-			<div class="control-card" style="margin-top: 20px;">
-				<h4><?php echo esc_html__( 'استيراد الإعدادات', 'control' ); ?></h4>
-				<p><?php echo esc_html__( 'اختر ملف التصدير الذي قمت بتحميله سابقاً لاستعادة الإعدادات.', 'control' ); ?></p>
-				<form id="system-import-form">
-					<input type="file" name="config_json" accept=".json" required />
-					<button type="submit" class="button"><?php echo esc_html__( 'بدء الاستيراد', 'control' ); ?></button>
-				</form>
-			</div>
+		<h3><?php echo esc_html__( 'أدوات النظام', 'control' ); ?></h3>
+		<div class="control-card">
+			<h4><?php echo esc_html__( 'تصدير الإعدادات', 'control' ); ?></h4>
+			<p><?php echo esc_html__( 'قم بتحميل ملف يحتوي على كافة إعدادات النظام الحالية.', 'control' ); ?></p>
+			<button id="system-export-btn" class="button button-primary"><?php echo esc_html__( 'تحميل ملف التصدير', 'control' ); ?></button>
+		</div>
+		<div class="control-card" style="margin-top: 20px;">
+			<h4><?php echo esc_html__( 'استيراد الإعدادات', 'control' ); ?></h4>
+			<p><?php echo esc_html__( 'اختر ملف التصدير الذي قمت بتحميله سابقاً لاستعادة الإعدادات.', 'control' ); ?></p>
+			<form id="system-import-form">
+				<input type="file" name="config_json" accept=".json" required />
+				<button type="submit" class="button"><?php echo esc_html__( 'بدء الاستيراد', 'control' ); ?></button>
+			</form>
 		</div>
 		<?php
 		return ob_get_clean();

@@ -1,27 +1,82 @@
 jQuery(document).ready(function($) {
-    // Sidebar Navigation
+    /**
+     * Navigation Logic
+     */
+    function switchToModule(moduleId, updateState = true) {
+        var $target = $('#module-' + moduleId);
+        var $allModules = $('.control-module-section, #control-welcome-screen');
+        
+        if ($target.length === 0 && moduleId !== 'welcome') return;
+        if (moduleId === 'welcome') $target = $('#control-welcome-screen');
+        if ($target.is(':visible')) return;
+
+        // Update Sidebar
+        $('.control-sidebar-item').removeClass('active');
+        $('.control-sidebar-item[data-module="' + moduleId + '"]').addClass('active');
+
+        // Smooth transition - using promise().done() to execute once
+        $allModules.fadeOut(150).promise().done(function() {
+            $target.fadeIn(200);
+
+            // Dispatch event for module-specific initialization
+            $(document).trigger('control:module_switched', [moduleId]);
+
+            // Update URL hash without jumping, ONLY if not from popstate
+            if (updateState) {
+                history.pushState({ module: moduleId }, null, '#module-' + moduleId);
+            }
+        });
+    }
+
+    // Handle Sidebar Clicks
     $('.control-sidebar-item').on('click', function() {
         var moduleId = $(this).data('module');
-        
-        $('.control-sidebar-item').removeClass('active');
-        $(this).addClass('active');
-        
-        $('#control-welcome-screen').hide();
-        $('.control-module-section').hide();
-        $('#module-' + moduleId).show();
+        switchToModule(moduleId);
     });
 
-    // Tab Switching
+    // Handle Browser Back/Forward
+    $(window).on('popstate', function(e) {
+        var state = e.originalEvent.state;
+        var hash = window.location.hash.replace('#module-', '');
+        
+        if (state && state.module) {
+            switchToModule(state.module, false);
+        } else if (hash) {
+            switchToModule(hash, false);
+        } else {
+            switchToModule('welcome', false);
+        }
+    });
+
+    // Initial Load
+    var initialHash = window.location.hash.replace('#module-', '');
+    if (initialHash && $('#module-' + initialHash).length) {
+        switchToModule(initialHash, false);
+    }
+
+    /**
+     * Tab Switching Logic
+     */
     $(document).on('click', '.tab-btn', function() {
         var tabId = $(this).data('tab');
-        $('.tab-btn').removeClass('active');
+        var $moduleContainer = $(this).closest('.control-module-section');
+
+        $moduleContainer.find('.tab-btn').removeClass('active');
         $(this).addClass('active');
-        $('.tab-content').hide();
-        $('#tab-' + tabId).show();
+
+        $moduleContainer.find('.tab-content').hide();
+        $moduleContainer.find('#tab-' + tabId).fadeIn(150);
     });
 
-    // Users Module Logic
+    /**
+     * Users Module Logic
+     */
     function fetchUsers(page = 1) {
+        var $container = $('#module-users .users-list-container');
+        if (!$container.length) return;
+
+        $container.css('opacity', 0.5);
+
         var data = {
             action: 'control_fetch_users',
             nonce: controlData.nonce,
@@ -33,7 +88,7 @@ jQuery(document).ready(function($) {
 
         $.post(controlData.ajaxUrl, data, function(response) {
             if (response.success) {
-                $('#module-users .users-list-container').html(response.data.html);
+                $container.html(response.data.html).css('opacity', 1);
             }
         });
     }
@@ -43,7 +98,7 @@ jQuery(document).ready(function($) {
         clearTimeout(searchTimeout);
         searchTimeout = setTimeout(function() {
             fetchUsers(1);
-        }, 500); // 500ms debounce
+        }, 300);
     });
 
     $(document).on('change', '#user-role-filter, #user-status-filter', function() {
@@ -58,7 +113,18 @@ jQuery(document).ready(function($) {
         fetchUsers($(this).data('page'));
     });
 
-    // View/Edit User Modal
+    /**
+     * Modal Handling
+     */
+    function openModal(content) {
+        $('#user-modal-body').html(content);
+        $('#user-modal').fadeIn(200);
+    }
+
+    function closeModal() {
+        $('#user-modal').fadeOut(200);
+    }
+
     $(document).on('click', '.view-user, .edit-user', function() {
         var userId = $(this).closest('tr').data('user-id');
         var type   = $(this).hasClass('edit-user') ? 'edit' : 'view';
@@ -71,8 +137,7 @@ jQuery(document).ready(function($) {
 
         $.post(controlData.ajaxUrl, data, function(response) {
             if (response.success) {
-                $('#user-modal-body').html(response.data.html);
-                $('#user-modal').show();
+                openModal(response.data.html);
             }
         });
     });
@@ -84,8 +149,7 @@ jQuery(document).ready(function($) {
 
         $.post(controlData.ajaxUrl, formData, function(response) {
             if (response.success) {
-                alert('تم تحديث بيانات المستخدم بنجاح');
-                $('#user-modal').hide();
+                closeModal();
                 fetchUsers();
             } else {
                 alert('خطأ: ' + response.data);
@@ -93,13 +157,11 @@ jQuery(document).ready(function($) {
         });
     });
 
-    $(document).on('click', '.close-modal', function() {
-        $('#user-modal').hide();
-    });
+    $(document).on('click', '.close-modal', closeModal);
 
     $(window).on('click', function(event) {
         if ($(event.target).is('#user-modal')) {
-            $('#user-modal').hide();
+            closeModal();
         }
     });
 
@@ -170,7 +232,7 @@ jQuery(document).ready(function($) {
             contentType: false,
             success: function(response) {
                 if (response.success) {
-                    alert('تم الاستيراد بنجاح: ' + response.data.success + ' مستخدمين');
+                    alert('تم الاستيراد بنجاح');
                     fetchUsers();
                 } else {
                     alert('خطأ أثناء الاستيراد');
@@ -179,7 +241,6 @@ jQuery(document).ready(function($) {
         });
     });
 
-    // System Import/Export
     $(document).on('click', '#system-export-btn', function() {
         var url = controlData.ajaxUrl + '?action=control_system_export&nonce=' + controlData.nonce;
         window.location.href = url;

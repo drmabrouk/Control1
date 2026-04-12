@@ -57,13 +57,11 @@ class Dashboard {
 					<h1><?php echo esc_html__( 'مرحباً بك في نظام التحكم', 'control' ); ?></h1>
 					<p><?php echo esc_html__( 'يرجى اختيار قسم من القائمة اليمنى للبدء.', 'control' ); ?></p>
 				</div>
-				<div id="control-module-display">
-					<?php foreach ( $modules as $module ) : ?>
-						<div class="control-module-section" id="module-<?php echo esc_attr( $module->get_id() ); ?>" style="display:none;">
-							<?php echo $module->render(); ?>
-						</div>
-					<?php endforeach; ?>
-				</div>
+				<?php foreach ( $modules as $module ) : ?>
+					<div class="control-module-section" id="module-<?php echo esc_attr( $module->get_id() ); ?>" style="display:none;">
+						<?php echo $module->render(); ?>
+					</div>
+				<?php endforeach; ?>
 			</main>
 		</div>
 		<?php
