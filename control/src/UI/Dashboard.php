@@ -9,6 +9,11 @@ class Dashboard {
     }
 
     public function render() {
+        if (!is_user_logged_in()) {
+            $auth = new \Control\Modules\Auth\AuthModule();
+            return $auth->render();
+        }
+
         ob_start();
         ?>
         <div id="control-dashboard" class="control-dashboard-container" dir="rtl">

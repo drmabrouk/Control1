@@ -6,9 +6,10 @@ class AuthEngine {
         $otp = sprintf("%06d", mt_rand(1, 999999));
         set_transient('control_otp_' . md5($email), $otp, 10 * MINUTE_IN_SECONDS);
 
-        // In a real system, send email here
-        // wp_mail($email, 'رمز التفعيل الخاص بك', 'رمزك هو: ' . $otp);
+        $message = "رمز التفعيل الخاص بك هو: " . $otp;
+        wp_mail($email, "رمز تفعيل حساب CONTROL", $message);
 
+        // Return OTP for simulation/testing in sandbox environments
         return $otp;
     }
 

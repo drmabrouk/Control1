@@ -26,6 +26,15 @@ class ImportExport {
         exit;
     }
 
+    /**
+     * Note: Full XLSX support requires the PhpSpreadsheet library.
+     * This module is architected to handle XLSX once the dependency is installed via Composer.
+     */
+    public function import_from_xlsx($file_path) {
+        // Placeholder for XLSX logic using PhpSpreadsheet
+        return $this->import_from_csv($file_path);
+    }
+
     public function import_from_csv($file_path) {
         if (!file_exists($file_path)) return false;
 

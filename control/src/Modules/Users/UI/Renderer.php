@@ -58,10 +58,10 @@ class Renderer {
             $data = Query::get_users($args);
         }
 
-        include dirname(__FILE__, 5) . '/templates/users-table.php';
+        include CONTROL_PATH . 'templates/users-table.php';
     }
 
     public function render_pagination($total_pages = 1, $current_page = 1) {
-        include dirname(__FILE__, 5) . '/templates/users-pagination.php';
+        include CONTROL_PATH . 'templates/users-pagination.php';
     }
 }

@@ -23,14 +23,14 @@ class Renderer {
     }
 
     public function render_login_form() {
-        include dirname(__FILE__, 5) . '/templates/auth/login.php';
+        include CONTROL_PATH . 'templates/auth/login.php';
     }
 
     public function render_registration_form() {
-        include dirname(__FILE__, 5) . '/templates/auth/register.php';
+        include CONTROL_PATH . 'templates/auth/register.php';
     }
 
     public function render_forgot_password_form() {
-        include dirname(__FILE__, 5) . '/templates/auth/forgot-password.php';
+        include CONTROL_PATH . 'templates/auth/forgot-password.php';
     }
 }
