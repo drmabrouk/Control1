@@ -17,7 +17,7 @@ class Dashboard {
                 <header class="control-header">
                     <h1 id="control-page-title">لوحة المعلومات</h1>
                 </header>
-                <main id="control-main-content">
+                <main id="control-main-content" class="control-module-container">
                     <?php foreach($this->modules as $module): ?>
                         <div class="control-module-section" id="module-<?php echo esc_attr($module->get_id()); ?>" style="display: none;">
                             <?php echo $module->render(); ?>

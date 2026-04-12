@@ -1,7 +1,7 @@
 jQuery(document).ready(function($) {
     function switchModule(moduleId) {
         $('.control-module-section').hide();
-        $('#module-' + moduleId).fadeIn();
+        $('#module-' + moduleId).show();
 
         $('.nav-item').removeClass('active');
         $('.nav-item[data-id="' + moduleId + '"]').addClass('active');
