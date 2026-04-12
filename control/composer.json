@@ -1,0 +1,17 @@
+{
+    "name": "jules/control",
+    "description": "Enterprise-level WordPress control system framework.",
+    "type": "wordpress-plugin",
+    "license": "GPL-2.0-or-later",
+    "authors": [
+        {
+            "name": "Jules"
+        }
+    ],
+    "autoload": {
+        "psr-4": {
+            "Control\\": "src/"
+        }
+    },
+    "require": {}
+}
