@@ -38,10 +38,19 @@ class AuthModule {
      * Handle Auth Redirect
      */
     public function handle_auth_redirect() {
-        $auth_page_id = get_option('control_page_control_auth');
-        if (is_page($auth_page_id) && is_user_logged_in()) {
-            wp_redirect(home_url());
-            exit;
+        if (defined('DOING_AJAX') && DOING_AJAX) return;
+
+        $auth_page_id = (int) get_option('control_page_control_auth');
+        if (!$auth_page_id || !is_page($auth_page_id)) return;
+
+        if (is_user_logged_in()) {
+            $target = home_url();
+            // Prevent redirecting to the same page
+            if (untrailingslashit(get_permalink($auth_page_id)) !== untrailingslashit($target)) {
+                error_log("Control Auth Redirect: From page {$auth_page_id} to {$target}");
+                wp_redirect($target);
+                exit;
+            }
         }
     }
 

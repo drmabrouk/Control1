@@ -30,12 +30,19 @@ class Dashboard {
      * Handle Dashboard Redirect
      */
     public function handle_dashboard_redirect() {
-        $dashboard_id = get_option('control_page_control_dashboard');
-        if (is_page($dashboard_id)) {
-            if (!is_user_logged_in() || !current_user_can('manage_options')) {
-                $auth_id = get_option('control_page_control_auth');
-                $redirect = $auth_id ? get_permalink($auth_id) : home_url();
-                wp_redirect($redirect);
+        if (defined('DOING_AJAX') && DOING_AJAX) return;
+
+        $dashboard_id = (int) get_option('control_page_control_dashboard');
+        if (!$dashboard_id || !is_page($dashboard_id)) return;
+
+        if (!is_user_logged_in() || !current_user_can('manage_options')) {
+            $auth_id = (int) get_option('control_page_control_auth');
+            $target = $auth_id ? get_permalink($auth_id) : home_url();
+
+            // Prevent redirect loop: only redirect if target is different from current page
+            if (untrailingslashit(get_permalink($dashboard_id)) !== untrailingslashit($target)) {
+                error_log("Control Dashboard Redirect: From page {$dashboard_id} to {$target}");
+                wp_redirect($target);
                 exit;
             }
         }
