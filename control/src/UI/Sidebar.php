@@ -26,8 +26,8 @@ class Sidebar {
                         }
                         ?>
                         <li class="nav-item" data-id="<?php echo esc_attr($module->get_id()); ?>">
+                            <i class="dashicons <?php echo $this->get_module_icon($module->get_id()); ?>"></i>
                             <span class="nav-label"><?php echo esc_html($module->get_label()); ?></span>
-                            <span class="nav-status">قيد التطوير</span>
                         </li>
                     <?php endforeach; ?>
                 </ul>
@@ -35,5 +35,15 @@ class Sidebar {
         </aside>
         <?php
         return ob_get_clean();
+    }
+
+    private function get_module_icon($id) {
+        $icons = [
+            'dashboard' => 'dashicons-dashboard',
+            'users'     => 'dashicons-admin-users',
+            'settings'  => 'dashicons-admin-generic',
+            'auth'      => 'dashicons-lock'
+        ];
+        return $icons[$id] ?? 'dashicons-admin-plugins';
     }
 }
