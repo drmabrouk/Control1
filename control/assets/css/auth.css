@@ -1,0 +1,84 @@
+.control-auth-card {
+    max-width: 400px;
+    margin: 100px auto;
+    background: #fff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    direction: rtl;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+}
+
+.control-auth-card .auth-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.control-auth-card .form-group {
+    margin-bottom: 20px;
+}
+
+.control-auth-card label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.control-auth-card input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+.control-auth-card button {
+    width: 100%;
+    padding: 12px;
+    background: #2271b1;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.control-auth-card button:hover {
+    background: #135e96;
+}
+
+.control-auth-card .auth-links {
+    margin-top: 20px;
+    text-align: center;
+    font-size: 14px;
+}
+
+.control-auth-card .auth-links a {
+    display: inline-block;
+    margin: 5px 10px;
+    text-decoration: none;
+    color: #2271b1;
+}
+
+.control-auth-card .hidden {
+    display: none;
+}
+
+.control-auth-card .auth-message {
+    padding: 10px;
+    margin-bottom: 20px;
+    border-radius: 4px;
+    display: none;
+}
+
+.control-auth-card .auth-message.error {
+    background: #f8d7da;
+    color: #721c24;
+    display: block;
+}
+
+.control-auth-card .auth-message.success {
+    background: #d4edda;
+    color: #155724;
+    display: block;
+}
