@@ -12,6 +12,7 @@
 /* Sidebar Styling - Fixed at 260px or 20% width */
 #control-dashboard .control-sidebar {
     width: 260px;
+    max-width: 20%;
     background-color: #1d2327; /* WordPress admin dark menu color */
     color: #c3c4c7;
     padding: 0;
