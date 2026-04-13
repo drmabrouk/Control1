@@ -1,0 +1,20 @@
+{
+    "name": "project/control",
+    "description": "A professional, modular control system for WordPress.",
+    "type": "wordpress-plugin",
+    "license": "GPL-2.0-or-later",
+    "authors": [
+        {
+            "name": "Jules",
+            "email": "jules@example.com"
+        }
+    ],
+    "autoload": {
+        "psr-4": {
+            "Control\\": "src/"
+        }
+    },
+    "require": {
+        "php": ">=7.4"
+    }
+}

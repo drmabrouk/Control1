@@ -1,0 +1,197 @@
+:root {
+    /* Colors */
+    --control-primary: #2271b1;
+    --control-primary-hover: #135e96;
+    --control-bg: #f0f0f1;
+    --control-sidebar-bg: #1d2327;
+    --control-sidebar-hover: #2c3338;
+    --control-text-dark: #1d2327;
+    --control-text-main: #3c434a;
+    --control-text-muted: #646970;
+    --control-border: #dcdcde;
+    --control-card-bg: #fff;
+
+    /* Spacing Scale */
+    --sp-xs: 4px;
+    --sp-sm: 8px;
+    --sp-md: 12px;
+    --sp-lg: 20px;
+    --sp-xl: 32px;
+
+    /* Typography */
+    --font-main: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+    --h1-size: 24px;
+    --h2-size: 20px;
+    --body-size: 14px;
+}
+
+/* Reset and Grid Core Layout */
+#control-dashboard {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    min-height: calc(100vh - 32px);
+    width: 100%;
+    direction: rtl;
+    background-color: var(--control-bg);
+    font-family: var(--font-main);
+    margin: 0;
+}
+
+/* Sidebar Styling - Persistent Right Navigation */
+#control-dashboard .control-sidebar {
+    background-color: var(--control-sidebar-bg);
+    color: #c3c4c7;
+    display: flex;
+    flex-direction: column;
+    border-left: 1px solid #3c434a;
+    position: sticky;
+    top: 32px;
+    height: calc(100vh - 32px);
+    z-index: 100;
+}
+
+#control-dashboard .sidebar-brand {
+    padding: var(--sp-lg) var(--sp-lg);
+    background: #2c3338;
+    border-bottom: 1px solid #3c434a;
+    text-align: center;
+}
+
+#control-dashboard .sidebar-brand h2 {
+    color: #fff;
+    font-size: var(--h2-size);
+    margin: 0;
+    font-weight: 500;
+}
+
+#control-dashboard .sidebar-nav {
+    flex-grow: 1;
+    overflow-y: auto;
+}
+
+#control-dashboard .sidebar-nav ul {
+    list-style: none;
+    padding: var(--sp-sm) 0;
+    margin: 0;
+}
+
+#control-dashboard .nav-item {
+    padding: var(--sp-md) var(--sp-lg);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border-right: 4px solid transparent;
+    display: flex;
+    align-items: center;
+    gap: var(--sp-md);
+    color: #c3c4c7;
+}
+
+#control-dashboard .nav-item:hover {
+    background-color: var(--control-sidebar-hover);
+    color: #fff;
+}
+
+#control-dashboard .nav-item.active {
+    background-color: var(--control-primary);
+    color: #fff;
+    border-right-color: #72aee6;
+}
+
+#control-dashboard .nav-label {
+    font-size: var(--body-size);
+    font-weight: 400;
+}
+
+/* Content Area - Fluid and Dynamic */
+#control-dashboard .control-content {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+#control-dashboard .control-header {
+    background: #fff;
+    padding: var(--sp-md) var(--sp-xl);
+    border-bottom: 1px solid var(--control-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+#control-dashboard .control-header h1 {
+    margin: 0;
+    font-size: var(--h1-size);
+    font-weight: 400;
+    color: var(--control-text-dark);
+}
+
+#control-dashboard .control-module-container {
+    padding: var(--sp-xl);
+    flex-grow: 1;
+}
+
+/* Unified UI Components */
+.control-card {
+    background: var(--control-card-bg);
+    border: 1px solid var(--control-border);
+    box-shadow: 0 1px 1px rgba(0,0,0,.04);
+    border-radius: 4px;
+    padding: var(--sp-lg);
+    margin-bottom: var(--sp-lg);
+}
+
+.control-card h3, .control-card h4 {
+    margin-top: 0;
+    margin-bottom: var(--sp-md);
+    color: var(--control-text-dark);
+}
+
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    line-height: 2.15;
+    min-height: 30px;
+    padding: 0 var(--sp-md);
+    cursor: pointer;
+    border-radius: 3px;
+    border: 1px solid var(--control-primary);
+    text-decoration: none;
+    transition: 0.1s all;
+}
+
+.button-primary {
+    background: var(--control-primary);
+    color: #fff;
+}
+
+.button-primary:hover {
+    background: var(--control-primary-hover);
+    border-color: var(--control-primary-hover);
+}
+
+/* Responsive Grid Adjustments */
+@media (max-width: 992px) {
+    #control-dashboard {
+        grid-template-columns: 200px 1fr;
+    }
+}
+
+@media (max-width: 782px) {
+    #control-dashboard {
+        display: block;
+    }
+    #control-dashboard .control-sidebar {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        position: static;
+    }
+    #control-dashboard .control-header {
+        padding: var(--sp-md) var(--sp-lg);
+    }
+    #control-dashboard .control-module-container {
+        padding: var(--sp-lg);
+    }
+}
